@@ -1,97 +1,210 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 📝 NoteMobile - Hızlı Not ve Link Kaydetme Uygulaması
 
-# Getting Started
+NoteMobile, anlık notlarınızı ve sosyal medya linklerinizi tek bir yerde toplamanızı sağlayan, hem Android hem iOS için geliştirilmiş modern bir mobil uygulamadır.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## ✨ Özellikler
 
-## Step 1: Start Metro
+### 🎯 Temel Özellikler
+- **Hızlı Not Alma**: Anlık olarak metin notları oluşturun
+- **Link Kaydetme**: Instagram, YouTube, Twitter ve diğer platformlardan linkleri kaydedin
+- **Otomatik Link Algılama**: Yapıştırdığınız linkler otomatik olarak algılanır
+- **Link Önizleme**: Kaydedilen linkler için görsel önizlemeler
+- **Kategori Sistemi**: Notlarınızı kategorilere ayırarak organize edin
+- **Etiketleme**: Notlarınızı etiketlerle işaretleyin
+- **Sabitleme**: Önemli notları en üstte tutun
+- **Arama**: Tüm notlarınızda hızlıca arama yapın
+- **Paylaşım**: Notlarınızı diğer uygulamalarla paylaşın
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### 📱 Platform Desteği
+- **Instagram**: Instagram gönderilerini ve hikayelerini kaydedin
+- **YouTube**: YouTube videolarını kaydedin
+- **Twitter/X**: Tweet'leri kaydedin
+- **TikTok**: TikTok videolarını kaydedin
+- **Genel Web**: Herhangi bir web sitesinden link kaydedin
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## 🚀 Kurulum
 
-```sh
-# Using npm
-npm start
+### Gereksinimler
+- Node.js 18 veya üzeri
+- React Native CLI
+- Android Studio (Android için)
+- Xcode (iOS için, sadece macOS)
 
-# OR using Yarn
-yarn start
+### Adımlar
+
+1. **Bağımlılıkları yükleyin:**
+```bash
+npm install
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
+2. **iOS için (sadece macOS):**
+```bash
+cd ios
 bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
 bundle exec pod install
+cd ..
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+3. **Android için uygulamayı çalıştırın:**
+```bash
+npm run android
+# veya
+npx react-native run-android
+```
 
-```sh
-# Using npm
+4. **iOS için uygulamayı çalıştırın:**
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
+# veya
+npx react-native run-ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## 📖 Kullanım
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### Not Ekleme
+1. Ana ekranda sağ alttaki **+** butonuna tıklayın
+2. Başlık ve içerik girin
+3. İsterseniz kategori ve etiket ekleyin
+4. **Kaydet** butonuna tıklayın
 
-## Step 3: Modify your app
+### Link Kaydetme
+1. **+** butonuna tıklayın
+2. İçerik alanına linki yapıştırın
+3. Link otomatik olarak algılanır ve önizleme yüklenir
+4. İsterseniz başlık ve açıklama ekleyin
+5. **Kaydet** butonuna tıklayın
 
-Now that you have successfully run the app, let's make changes!
+### Diğer Uygulamalardan Paylaşma
+1. Instagram, YouTube vb. uygulamalarda paylaş butonuna tıklayın
+2. Paylaşım menüsünden **NoteMobile** uygulamasını seçin
+3. Not otomatik olarak oluşturulur
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### Not Yönetimi
+- **Sabitleme**: Nota uzun basın ve "Sabitle" seçin
+- **Silme**: Nota uzun basın ve "Sil" seçin
+- **Görüntüleme**: Nota tıklayarak detayları görün
+- **Arama**: Arama sekmesinden notlarınızda arayın
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## 🏗️ Proje Yapısı
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+```
+NoteMobile/
+├── src/
+│   ├── components/       # Yeniden kullanılabilir bileşenler
+│   │   └── NoteCard.tsx # Not kartı bileşeni
+│   ├── navigation/       # Navigasyon yapısı
+│   │   └── AppNavigator.tsx
+│   ├── screens/          # Uygulama ekranları
+│   │   ├── HomeScreen.tsx
+│   │   ├── AddNoteScreen.tsx
+│   │   ├── NoteDetailScreen.tsx
+│   │   ├── SearchScreen.tsx
+│   │   └── CategoriesScreen.tsx
+│   ├── types/            # TypeScript tipleri
+│   │   └── index.ts
+│   └── utils/            # Yardımcı fonksiyonlar
+│       ├── storage.ts   # AsyncStorage işlemleri
+│       └── helpers.ts   # Link ve tarih yardımcıları
+├── android/              # Android native kod
+├── ios/                  # iOS native kod
+└── App.tsx              # Ana uygulama dosyası
+```
 
-## Congratulations! :tada:
+## 🛠️ Teknolojiler
 
-You've successfully run and modified your React Native App. :partying_face:
+- **React Native 0.82** - Mobil uygulama framework'ü
+- **TypeScript** - Tip güvenli JavaScript
+- **React Navigation** - Navigasyon yönetimi
+- **AsyncStorage** - Yerel veri saklama
+- **React Native Share** - Paylaşım özellikleri
+- **React Native Vector Icons** - İkonlar
 
-### Now what?
+## 📦 Kullanılan Kütüphaneler
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+```json
+{
+  "@react-navigation/native": "^6.x",
+  "@react-navigation/bottom-tabs": "^6.x",
+  "@react-navigation/stack": "^6.x",
+  "@react-native-async-storage/async-storage": "^2.x",
+  "react-native-screens": "^4.x",
+  "react-native-safe-area-context": "^4.x",
+  "react-native-vector-icons": "^10.x",
+  "react-native-share": "^12.x"
+}
+```
 
-# Troubleshooting
+## 🎨 Özelleştirme
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### Renkler
+Ana renk paleti `src/screens` ve `src/components` dosyalarındaki StyleSheet bölümlerinde tanımlanmıştır. Kendi markanıza uygun renkleri kullanabilirsiniz.
 
-# Learn More
+### Kategoriler
+Yeni kategori ikonları için `src/screens/CategoriesScreen.tsx` dosyasındaki `getCategoryIcon` fonksiyonunu düzenleyin.
 
-To learn more about React Native, take a look at the following resources:
+### Link Platformları
+Yeni platform desteği eklemek için `src/utils/helpers.ts` dosyasındaki `getPlatformName` fonksiyonunu güncelleyin.
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## 🔒 Veri Güvenliği
+
+- Tüm veriler cihazda yerel olarak saklanır
+- Hiçbir veri sunucuya gönderilmez
+- AsyncStorage kullanılarak güvenli depolama
+
+## 🐛 Sorun Giderme
+
+### iOS Pods Hatası
+Xcode tam kurulu değilse pod install başarısız olabilir. Xcode'u App Store'dan indirip kurduktan sonra:
+```bash
+sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
+cd ios && pod install
+```
+
+### Android Build Hatası
+Gradle önbelleğini temizleyin:
+```bash
+cd android
+./gradlew clean
+cd ..
+npx react-native run-android
+```
+
+### Metro Bundler Hatası
+Önbelleği temizleyin:
+```bash
+npx react-native start --reset-cache
+```
+
+## 📱 Kullanım Örnekleri
+
+### YouTube Videosu Kaydetme
+1. YouTube uygulamasında bir video açın
+2. Paylaş butonuna tıklayın
+3. NoteMobile'ı seçin
+4. Video linki otomatik olarak kaydedilir
+
+### Kategorilerle Organize Etme
+- **İş**: İşle ilgili linkler ve notlar
+- **Kişisel**: Kişisel konular
+- **İzlenecek**: İzlenecek videolar
+- **Okunacak**: Okunacak makaleler
+
+## 🤝 Katkıda Bulunma
+
+Bu proje açık kaynak değildir, ancak önerilerinizi github issues üzerinden paylaşabilirsiniz.
+
+## 📄 Lisans
+
+Bu proje özel kullanım içindir.
+
+## 👨‍💻 Geliştirici
+
+NoteMobile, modern React Native teknolojileri kullanılarak geliştirilmiştir.
+
+## 🆘 Destek
+
+Sorularınız için GitHub Issues kullanabilirsiniz.
+
+---
+
+**Not**: Bu uygulama şu anda geliştirme aşamasındadır. Üretim kullanımı için ek testler ve optimizasyonlar gerekebilir.
