@@ -66,23 +66,21 @@ export const NoteDetailScreen: React.FC = () => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity
-          style={styles.backButton}
-          onPress={() => navigation.goBack()}>
-          <Text style={styles.backIcon}>‹</Text>
+        <TouchableOpacity onPress={() => navigation.goBack()}>
+          <Text style={styles.backButton}>‹</Text>
         </TouchableOpacity>
 
         <View style={styles.headerActions}>
-          <TouchableOpacity style={styles.headerButton} onPress={handleShare}>
-            <Text style={styles.headerButtonIcon}>↗️</Text>
+          <TouchableOpacity onPress={handleShare}>
+            <Text style={styles.headerIcon}>↗️</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.headerButton} onPress={handleDelete}>
-            <Text style={styles.headerButtonIcon}>🗑️</Text>
+          <TouchableOpacity onPress={handleDelete}>
+            <Text style={styles.headerIcon}>🗑️</Text>
           </TouchableOpacity>
         </View>
       </View>
 
-      <ScrollView style={styles.scrollView} contentContainerStyle={styles.contentContainer}>
+      <ScrollView style={styles.scrollContent}>
         {note.isPinned && (
           <View style={styles.pinnedBadge}>
             <Text style={styles.pinnedIcon}>📌</Text>
@@ -93,7 +91,7 @@ export const NoteDetailScreen: React.FC = () => {
         {note.title && <Text style={styles.title}>{note.title}</Text>}
 
         <View style={styles.metadata}>
-          <Text style={styles.date}>{formatDate(note.createdAt)}</Text>
+          <Text style={styles.dateText}>{formatDate(note.createdAt)}</Text>
           {note.category && (
             <View style={styles.categoryBadge}>
               <Text style={styles.categoryText}>{note.category}</Text>
@@ -108,7 +106,7 @@ export const NoteDetailScreen: React.FC = () => {
             activeOpacity={0.7}>
             <View style={styles.linkHeader}>
               <Text style={styles.linkIcon}>🔗</Text>
-              <Text style={styles.linkLabel}>Link</Text>
+              <Text style={styles.linkLabel}>LINK</Text>
             </View>
             <Text style={styles.linkUrl} numberOfLines={2}>
               {note.url}
@@ -125,7 +123,7 @@ export const NoteDetailScreen: React.FC = () => {
 
         {note.tags && note.tags.length > 0 && (
           <View style={styles.tagsSection}>
-            <Text style={styles.sectionLabel}>Etiketler</Text>
+            <Text style={styles.sectionLabel}>ETİKETLER</Text>
             <View style={styles.tagsContainer}>
               {note.tags.map((tag, index) => (
                 <View key={index} style={styles.tag}>
@@ -143,162 +141,159 @@ export const NoteDetailScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F5F7FA',
   },
   header: {
+    backgroundColor: '#FFFFFF',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 8,
-    paddingTop: Platform.OS === 'ios' ? 56 : 8,
-    borderBottomWidth: 1,
-    borderBottomColor: '#E9ECEF',
+    paddingHorizontal: 20,
+    paddingTop: Platform.OS === 'ios' ? 60 : 24,
+    paddingBottom: 16,
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+    elevation: 2,
   },
   backButton: {
-    width: 44,
-    height: 44,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  backIcon: {
-    fontSize: 36,
-    color: '#007AFF',
+    fontSize: 32,
+    color: '#6F767E',
     fontWeight: '300',
   },
   headerActions: {
     flexDirection: 'row',
+    gap: 20,
   },
-  headerButton: {
-    width: 44,
-    height: 44,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginLeft: 8,
+  headerIcon: {
+    fontSize: 24,
+    color: '#1A1D1F',
   },
-  headerButtonIcon: {
-    fontSize: 20,
-  },
-  scrollView: {
+  scrollContent: {
     flex: 1,
-  },
-  contentContainer: {
     padding: 20,
   },
   pinnedBadge: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#FFF0F5',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 14,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFF5F5',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
-    alignSelf: 'flex-start',
-    marginBottom: 16,
+    gap: 6,
+    marginBottom: 20,
   },
   pinnedIcon: {
-    fontSize: 14,
-    marginRight: 6,
+    fontSize: 18,
   },
   pinnedText: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#FF6B6B',
+    color: '#FF6B9D',
+    fontWeight: '700',
   },
   title: {
     fontSize: 28,
-    fontWeight: '700',
-    color: '#212529',
-    marginBottom: 12,
+    fontWeight: '800',
+    color: '#1A1D1F',
+    marginBottom: 16,
     lineHeight: 36,
   },
   metadata: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 24,
-    gap: 12,
+    paddingVertical: 16,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: '#F0F4F8',
+    marginBottom: 20,
   },
-  date: {
+  dateText: {
     fontSize: 14,
-    color: '#6C757D',
+    color: '#6F767E',
+    fontWeight: '500',
   },
   categoryBadge: {
-    backgroundColor: '#E7F5FF',
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    borderRadius: 12,
+    backgroundColor: '#F0F4FF',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 16,
+    marginLeft: 'auto',
   },
   categoryText: {
-    fontSize: 12,
-    color: '#1971C2',
-    fontWeight: '600',
+    fontSize: 14,
+    color: '#4C6FFF',
+    fontWeight: '700',
   },
   linkCard: {
-    backgroundColor: '#F8F9FA',
-    padding: 16,
-    borderRadius: 12,
-    marginBottom: 24,
-    borderWidth: 1,
-    borderColor: '#DEE2E6',
+    backgroundColor: '#F8FAFC',
+    padding: 20,
+    borderRadius: 18,
+    marginBottom: 20,
+    borderWidth: 2,
+    borderColor: '#E2E8F0',
   },
   linkHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: 10,
   },
   linkIcon: {
-    fontSize: 16,
-    marginRight: 8,
+    fontSize: 24,
+    marginRight: 10,
   },
   linkLabel: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#495057',
+    fontSize: 13,
+    fontWeight: '800',
+    color: '#1A1D1F',
+    letterSpacing: 1,
   },
   linkUrl: {
     fontSize: 15,
-    color: '#007AFF',
-    marginBottom: 8,
+    color: '#4C6FFF',
+    marginBottom: 10,
+    fontWeight: '600',
   },
   linkAction: {
-    fontSize: 13,
-    color: '#6C757D',
-    fontWeight: '500',
+    fontSize: 14,
+    color: '#6F767E',
+    fontWeight: '600',
   },
   contentSection: {
-    marginBottom: 24,
+    marginBottom: 20,
   },
   contentText: {
     fontSize: 17,
-    color: '#212529',
+    color: '#272D37',
     lineHeight: 28,
   },
   tagsSection: {
     marginTop: 16,
   },
   sectionLabel: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#6C757D',
+    fontSize: 13,
+    fontWeight: '800',
+    color: '#1A1D1F',
     marginBottom: 12,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: 1,
   },
   tagsContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: 10,
   },
   tag: {
-    backgroundColor: '#F8F9FA',
+    backgroundColor: '#F8FAFC',
     paddingHorizontal: 14,
     paddingVertical: 8,
-    borderRadius: 10,
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#DEE2E6',
+    borderColor: '#E2E8F0',
   },
   tagText: {
-    fontSize: 14,
-    color: '#495057',
-    fontWeight: '500',
+    fontSize: 13,
+    color: '#475569',
+    fontWeight: '600',
   },
 });

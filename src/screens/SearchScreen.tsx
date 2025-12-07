@@ -74,24 +74,21 @@ export const SearchScreen: React.FC = () => {
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
+      <View style={styles.searchSection}>
         <Text style={styles.headerTitle}>Ara</Text>
-      </View>
-
-      <View style={styles.searchContainer}>
-        <View style={styles.searchInputContainer}>
+        <View style={styles.searchContainer}>
           <Text style={styles.searchIcon}>🔍</Text>
           <TextInput
             style={styles.searchInput}
             placeholder="Not ara..."
-            placeholderTextColor="#ADB5BD"
+            placeholderTextColor="#9AA4B2"
             value={searchQuery}
             onChangeText={setSearchQuery}
             autoCapitalize="none"
             autoCorrect={false}
           />
           {searchQuery.length > 0 && (
-            <TouchableOpacity onPress={() => setSearchQuery('')}>
+            <TouchableOpacity onPress={() => setSearchQuery('')} style={styles.clearButton}>
               <Text style={styles.clearIcon}>✕</Text>
             </TouchableOpacity>
           )}
@@ -99,14 +96,14 @@ export const SearchScreen: React.FC = () => {
       </View>
 
       {!searchQuery && recentNotes.length > 0 && (
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Son Notlar</Text>
+        <View style={styles.resultInfo}>
+          <Text style={styles.resultInfoText}>Son Notlar</Text>
         </View>
       )}
 
       {searchQuery && searchResults.length > 0 && (
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>
+        <View style={styles.resultInfo}>
+          <Text style={styles.resultInfoText}>
             {searchResults.length} sonuç bulundu
           </Text>
         </View>
@@ -123,7 +120,7 @@ export const SearchScreen: React.FC = () => {
           />
         )}
         contentContainerStyle={
-          displayNotes.length === 0 ? styles.emptyContainer : styles.listContainer
+          displayNotes.length === 0 ? {flex: 1} : styles.listContainer
         }
         ListEmptyComponent={renderEmptyState}
       />
@@ -134,66 +131,71 @@ export const SearchScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8F9FA',
+    backgroundColor: '#F5F7FA',
   },
-  header: {
+  searchSection: {
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 20,
-    paddingTop: Platform.OS === 'ios' ? 60 : 20,
-    paddingBottom: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: '#E9ECEF',
+    paddingTop: Platform.OS === 'ios' ? 60 : 24,
+    paddingBottom: 24,
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+    elevation: 2,
   },
   headerTitle: {
-    fontSize: 28,
-    fontWeight: '700',
-    color: '#212529',
+    fontSize: 32,
+    fontWeight: '800',
+    color: '#1A1D1F',
+    letterSpacing: -0.5,
+    marginBottom: 16,
   },
   searchContainer: {
-    backgroundColor: '#FFFFFF',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#E9ECEF',
-  },
-  searchInputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F8F9FA',
-    borderRadius: 12,
-    paddingHorizontal: 12,
+    backgroundColor: '#F8FAFC',
+    borderRadius: 16,
+    paddingHorizontal: 18,
+    borderWidth: 2,
+    borderColor: '#E2E8F0',
   },
   searchIcon: {
-    fontSize: 18,
-    marginRight: 8,
+    fontSize: 22,
+    marginRight: 12,
   },
   searchInput: {
     flex: 1,
-    fontSize: 16,
-    color: '#212529',
-    paddingVertical: 12,
+    fontSize: 17,
+    color: '#1A1D1F',
+    paddingVertical: 14,
+    fontWeight: '500',
+  },
+  clearButton: {
+    padding: 6,
   },
   clearIcon: {
     fontSize: 20,
-    color: '#ADB5BD',
-    paddingHorizontal: 8,
+    color: '#9AA4B2',
   },
-  sectionHeader: {
+  resultInfo: {
     paddingHorizontal: 20,
-    paddingVertical: 12,
+    paddingVertical: 16,
+    backgroundColor: '#F0F4FF',
+    marginHorizontal: 20,
+    marginVertical: 16,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#D4DBFF',
   },
-  sectionTitle: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#6C757D',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+  resultInfoText: {
+    fontSize: 15,
+    color: '#4C6FFF',
+    fontWeight: '700',
   },
   listContainer: {
     paddingVertical: 8,
-  },
-  emptyContainer: {
-    flex: 1,
+    paddingHorizontal: 4,
   },
   emptyState: {
     flex: 1,
@@ -202,19 +204,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 40,
   },
   emptyStateIcon: {
-    fontSize: 80,
-    marginBottom: 16,
+    fontSize: 86,
+    marginBottom: 24,
+    opacity: 0.8,
   },
   emptyStateTitle: {
     fontSize: 24,
-    fontWeight: '600',
-    color: '#212529',
-    marginBottom: 8,
+    fontWeight: '700',
+    color: '#1A1D1F',
+    marginBottom: 10,
   },
   emptyStateText: {
     fontSize: 16,
-    color: '#6C757D',
+    color: '#6F767E',
     textAlign: 'center',
-    lineHeight: 24,
+    lineHeight: 26,
   },
 });
